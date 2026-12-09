@@ -1,0 +1,193 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: mod-any
+  namespace: zfl
+spec:
+  interval: 5m
+  releaseName: mod-any
+  chart:
+    spec:
+      chart: mod-any
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        name: idgithub-public
+        namespace: flux-system
+      version: ">0.1.0-0"
+  values:
+    podAnnotations:
+      checksum/config: "1"
+    okapi-hooks:
+      moduleUrl: http://mod-any:80
+      moduleDescriptor: |
+        {
+          "id": "mod-any-0.1.2",
+          "name": "Mod Any",
+          "provides": [
+            {
+              "id": "service-points",
+              "version": "3.4",
+              "handlers": [
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/service-points",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points.collection.get"
+                  ],
+                  "modulePermissions": [
+                    "user-tenants.collection.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/service-points/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points.item.get"
+                  ],
+                  "modulePermissions": [
+                    "user-tenants.collection.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "POST"
+                  ],
+                  "pathPattern": "/service-points",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points.item.post"
+                  ],
+                  "modulePermissions": [
+                    "user-tenants.collection.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "PUT"
+                  ],
+                  "pathPattern": "/service-points/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points.item.put"
+                  ],
+                  "modulePermissions": [
+                    "user-tenants.collection.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "DELETE"
+                  ],
+                  "pathPattern": "/service-points/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points.item.delete"
+                  ],
+                  "modulePermissions": [
+                    "user-tenants.collection.get"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "service-points-users",
+              "version": "1.0",
+              "handlers": [
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/service-points-users",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points-users.collection.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/service-points-users/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points-users.item.get"
+                  ]
+                },
+                {
+                  "methods": [
+                    "POST"
+                  ],
+                  "pathPattern": "/service-points-users",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points-users.item.post"
+                  ]
+                },
+                {
+                  "methods": [
+                    "PUT"
+                  ],
+                  "pathPattern": "/service-points-users/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points-users.item.put"
+                  ]
+                },
+                {
+                  "methods": [
+                    "DELETE"
+                  ],
+                  "pathPattern": "/service-points-users/{id}",
+                  "permissionsRequired": [
+                    "inventory-storage.service-points-users.item.delete"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "patron-notice-policy-storage",
+              "version": "0.13",
+              "handlers": [
+                {
+                  "methods": [
+                    "POST"
+                  ],
+                  "pathPattern": "/patron-notice-policy-storage/patron-notice-policies",
+                  "permissionsRequired": []
+                },
+                {
+                  "methods": [
+                    "PUT"
+                  ],
+                  "pathPattern": "/patron-notice-policy-storage/patron-notice-policies/{id}",
+                  "permissionsRequired": []
+                },
+                {
+                  "methods": [
+                    "DELETE"
+                  ],
+                  "pathPattern": "/patron-notice-policy-storage/patron-notice-policies/{id}",
+                  "permissionsRequired": []
+                },
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/patron-notice-policy-storage/patron-notice-policies",
+                  "permissionsRequired": []
+                },
+                {
+                  "methods": [
+                    "GET"
+                  ],
+                  "pathPattern": "/patron-notice-policy-storage/patron-notice-policies/{id}",
+                  "permissionsRequired": []
+                }
+              ]
+            }
+          ]
+        }
+
+      tenants:
+        - "tenant1"
+        - "tenant2"
+    service:
+      type: ClusterIP
