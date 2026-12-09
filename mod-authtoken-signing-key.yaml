@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mod-authtoken-signing-key
+  namespace: zfl
+type: Opaque
+stringData:
+  SIGNING_KEY: "554965h9h0h692"

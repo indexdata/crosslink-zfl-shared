@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    external-dns.alpha.kubernetes.io/target: "<your-ingress-loadbalancer-dns-address>"
+    nginx.ingress.kubernetes.io/proxy-body-size: 10000m
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+  name: zfldev-ingress
+  namespace: zfl
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: zfl-mock.your-domain.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: crosslink-illmock
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - host: zfl-broker.your-domain.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: crosslink-broker
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer: {}

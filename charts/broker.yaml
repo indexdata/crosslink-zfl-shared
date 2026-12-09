@@ -1,0 +1,58 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: broker
+  namespace: zfl
+spec:
+  interval: 5m
+  releaseName: crosslink-broker
+  chart:
+    spec:
+      chart: crosslink-broker
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        name: idgithub-public
+        namespace: flux-system
+      version: ">0.1.0-0"
+  values:
+    replicaCount: 1
+    okapi-hooks:
+      tenants:
+      - "*"
+    podAnnotations:
+      checksum/config: "6"
+    env:
+      BROKER_SYMBOL: ISIL:BROKER_ZFL_DEV
+      BROKER_MODE: transparent
+      CONSORTIUM_SYMBOL: ISIL:GVIC
+      DB_PROVISION: "true"
+      DIRECTORY_ADAPTER: api
+      DIRECTORY_API_URL: http://crosslink-illmock:80/directory/entries
+      HOLDINGS_ADAPTER: consortium
+      MOCK_CLIENT_URL: http://crosslink-illmock:80/iso18626
+      OFFERED_COSTS: "true"
+      SRU_URL: http://crosslink-illmock/sru
+      TENANT_TO_SYMBOL: directory
+    #see https://github.com/indexdata/crosslink/tree/main/broker#configuration
+    envSecrets:
+      DB_TYPE:
+        key: DB_TYPE
+        name: broker-db-connect
+      DB_USER:
+        key: DB_USER
+        name: broker-db-connect
+      DB_PASSWORD:
+        key: DB_PASSWORD
+        name: broker-db-connect
+      DB_HOST:
+        key: DB_HOST
+        name: broker-db-connect
+      DB_DATABASE:
+        key: DB_DATABASE
+        name: broker-db-connect
+      DB_PORT:
+        key: DB_PORT
+        name: broker-db-connect
+    service:
+      type: ClusterIP

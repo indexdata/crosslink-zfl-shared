@@ -1,0 +1,135 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: okapi
+  namespace: zfl
+spec:
+  releaseName: okapi
+  interval: 10m
+  chart:
+    spec:
+      chart: okapi
+      version: 0.1.21
+      sourceRef:
+        kind: HelmRepository
+        name: okapi
+        namespace: flux-system
+  values:
+    imageSecetName: dockerhub-cred
+    image:
+      tag: 8.0.0
+    replicaCount: 3
+    clustered:
+      enabled: true
+    resources:
+      requests:
+        memory: 2Gi
+        cpu: 250m
+    javaOptions: "-Djava.awt.headless=true -Dlog4j.configurationFile=/etc/log4j2.xml -Dhost=$(POD_IP) -Dnodename=$(POD_NAME) -Dhazelcast.logging.type=log4j -Dhazelcast.shutdownhook.policy=GRACEFUL -Dhazelcast.graceful.shutdown.max.wait=300 -Dlog4j2.formatMsgNoLookups=true -XX:-UseBASE64Intrinsics"
+    secret: {"storage": "postgres","postgres_host": "folio-eks-dev-1-reshare.ccnbl3q7tlkp.us-east-1.rds.amazonaws.com","postgres_port": "5432","postgres_username": "zfldevokapi","postgres_password": "etVpjnNMshCppD19","postgres_database": "zfldevokapi","okapiurl": "http://okapi:9130"}
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        external-dns.alpha.kubernetes.io/target: "k8s-kubesyst-foliodev-dc9b5cc5d0-1660806498.us-east-1.elb.amazonaws.com"
+        nginx.ingress.kubernetes.io/proxy-body-size: "10000m"
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+        nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+      hosts:
+        - host: zfldev-okapi.folio-dev-us-east-1-1.folio-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: zfldev-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de14-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de109-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de1010-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de1a-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de188-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de60-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de24-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: dekon4-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de30-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de91s-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: dekob7-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de355-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de12-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de7-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de468-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de634-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de465-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+        - host: de89-okapi.reshare-dev.indexdata.com
+          paths:
+            - path: /
+              pathType: Prefix
+    probes:
+      liveness:
+        enabled: false
+        path: /_/proxy/health
+        initialDelaySeconds: 30
+        failureThreshold: 3
+        timeoutSeconds: 10
+        periodSeconds: 30
+
+# -- Specifies whether a readiness probe should be created
+      readiness:
+        enabled: false
+        path: /_/proxy/health
+        initialDelaySeconds: 30
+        failureThreshold: 3
+        timeoutSeconds: 10
+        periodSeconds: 30

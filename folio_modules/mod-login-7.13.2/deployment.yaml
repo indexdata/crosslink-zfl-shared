@@ -1,0 +1,45 @@
+# -*- mode: yaml; -*-
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "mod-login-7-13-2"
+  labels:
+    app: "mod-login-7-13-2"
+    module: "mod-login"
+    folio_role: "backend-module"
+  namespace: "zfl"
+spec:
+  selector:
+    matchLabels:
+      app: "mod-login-7-13-2"
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: "mod-login-7-13-2"
+        module: "mod-login"
+        folio_role: "backend-module"
+    spec:
+      containers:
+        - name: "mod-login-7-13-2"
+          image: "folioorg/mod-login:7.13.2"
+          envFrom:
+            - secretRef:
+                name: "folio-db-connect"
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: JAVA_OPTIONS
+              value: "-XX:MaxRAMPercentage=66.0 -Dlog4j2.formatMsgNoLookups=true -XX:-UseBASE64Intrinsics"
+            - name: "LOGIN_COOKIE_SAMESITE"
+              value: "None"
+          ports:
+            - containerPort: 8081
+              protocol: TCP
+          resources:
+            limits:
+              memory: 357913941
+      imagePullSecrets:
+        - name: "dockerhub-cred"

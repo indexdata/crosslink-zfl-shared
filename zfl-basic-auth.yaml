@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: zfl-basic-auth
+  namespace: zfl
+data:
+  auth: <your-base64-user-password-encode>

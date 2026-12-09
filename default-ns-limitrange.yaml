@@ -1,0 +1,51 @@
+# LimitRange that gives every container a default CPU/memory *request*
+# when its pod spec doesn't set one. It does not set limits.
+#
+# No namespace is set in the manifest, so apply it with -n:
+#
+#   kubectl apply -n my-namespace -f limitrange-default-requests.yaml
+#
+# Apply to every namespace except the system ones:
+#
+#   for ns in $(kubectl get ns -o jsonpath='{.items[*].metadata.name}' \
+#       | tr ' ' '\n' | grep -vE '^(kube-system|kube-public|kube-node-lease)$'); do
+#     kubectl apply -n "$ns" -f limitrange-default-requests.yaml
+#   done
+#
+# Check what already exists first (a namespace can hold several LimitRanges):
+#
+#   kubectl get limitrange -A
+#
+# Verify it works with a throwaway pod that has no requests:
+#
+#   kubectl run lr-test -n my-namespace --image=busybox --restart=Never -- sleep 60
+#   kubectl get pod lr-test -n my-namespace -o jsonpath='{.spec.containers[0].resources}'
+#   kubectl delete pod lr-test -n my-namespace
+#
+# Existing pods are NOT changed. Defaults apply only when a pod is created,
+# so restart workloads (in waves) to pick them up:
+#
+#   kubectl rollout restart deployment/<name> -n my-namespace
+#   kubectl rollout restart statefulset/<name> -n my-namespace   # rolls one pod at a time
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-requests
+  namespace: zfl
+spec:
+  limits:
+    - type: Container
+      # Starting point only. Tune per namespace from measured p95 usage.
+      defaultRequest:
+        cpu: 2m
+        memory: 200Mi
+
+      # Deliberately NOT setting `default` (the default *limits*) yet.
+      # A default memory limit can OOM-kill workloads that legitimately need more,
+      # and a default CPU limit causes throttling.
+
+      # Optional guardrail: reject containers asking for more than this.
+      # max:
+      #   cpu: "4"
+      #   memory: 16Gi

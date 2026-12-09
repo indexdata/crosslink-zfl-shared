@@ -1,0 +1,13 @@
+# -*- mode: yaml; -*-
+apiVersion: v1
+kind: Service
+metadata:
+  name: "mod-login-7-13-2"
+  namespace: "zfl-dev"
+spec:
+  type: "ClusterIP"
+  selector:
+    app: "mod-login-7-13-2"
+  ports:
+    - port: 8081
+      name: 8081tcp

@@ -1,0 +1,2253 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: directory
+  namespace: "zfl"
+data:
+  directory.json: |
+    [
+      {
+        "id": "4dcbb4e6-6029-4c5b-8fe8-af75a73760bd",
+        "name": "GVI test consortium",
+        "description": "gvic",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "symbols": [
+          {
+            "id": "29cd7861-389a-4c46-ad22-c47988e5be15",
+            "symbol": "GVIC",
+            "authority": "ISIL"
+          }
+        ],
+        "catalogConfig": {
+          "zoom": {
+            "address": "https://sru.kobv.de/holdingsgvi",
+            "options": {
+              "count": "1",
+              "schema": "marcxml",
+              "sru": "get",
+              "sru_version": "1.1"
+            }
+          },
+          "queryConfig": {
+            "type": "cql",
+            "identifier": "rec.id = {term}",
+            "year": "dc.date = {term}",
+            "title": "",
+            "isbn": "",
+            "issn": ""
+          },
+          "metadataUpdateMode": "auto",
+          "metadataFormat": {
+            "marc21": {}
+          },
+          "holdingsFormat": {
+            "marc21plus1": {}
+          }
+        },
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "4dcbb4e6-6029-4c5b-8fe8-af75a73760bd",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "5dca993d-b32d-4bca-8273-61d1547a4645",
+        "name": "DE library 6",
+        "description": "de_6 - has holdings for rec.id = (DE-605)HT021466969",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de6",
+        "symbols": [
+          {
+            "id": "aaa09db9-a001-43cd-a871-1e03afb77b48",
+            "symbol": "DE-6",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "5dca993d-b32d-4bca-8273-61d1547a4645",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "95bab7f8-0330-4d35-a8b5-af9d8b7f1845",
+        "name": "DE library 21",
+        "description": "de_21 - has holdings for rec.id = (DE-627)1795329181",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de21",
+        "symbols": [
+          {
+            "id": "1fd24a28-9383-495f-a7df-3dee279627b0",
+            "symbol": "DE-21",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "95bab7f8-0330-4d35-a8b5-af9d8b7f1845",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "1dfb346c-d996-5d63-8456-b60e35a1f747",
+            "name": "SWB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "d3e02ac8-af87-44f9-b892-8bf4564c6607",
+        "name": "DE library 24",
+        "description": "de_24 - has holdings for rec.id = (DE-627)1795329181",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de24",
+        "symbols": [
+          {
+            "id": "5fd15452-45b3-470d-86fc-4079991ef790",
+            "symbol": "DE-24",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "d3e02ac8-af87-44f9-b892-8bf4564c6607",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "1dfb346c-d996-5d63-8456-b60e35a1f747",
+            "name": "SWB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "c04ccfc7-70b2-45fb-a078-51c9cb50a778",
+        "name": "DE library 89",
+        "description": "de_89 - has holdings for rec.id = (DE-605)HT016336368",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de89",
+        "symbols": [
+          {
+            "id": "42322b96-8652-4d6d-a3c9-d93b7db2c7fb",
+            "symbol": "DE-89",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "c04ccfc7-70b2-45fb-a078-51c9cb50a778",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "b330fd95-9ee1-57bd-a811-cebb1f5667cf",
+            "name": "GBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "c5aa64d8-8485-49f1-a40a-dc70c9f9e49d",
+        "name": "DE library 468",
+        "description": "de_468 - has holdings for rec.id = (DE-605)HT016336368",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de468",
+        "symbols": [
+          {
+            "id": "b4f26bc9-d9de-4a07-8f82-7c07d9ef47f2",
+            "symbol": "DE-468",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "c5aa64d8-8485-49f1-a40a-dc70c9f9e49d",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "1269cfb1-369d-4975-8fa9-637cc04388d2",
+        "name": "DE library Kob7",
+        "description": "de_Kob7 - has holdings for rec.id = (DE-605)HT016336368",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "dekob7",
+        "symbols": [
+          {
+            "id": "f615dfc1-ff98-458f-a115-e7b7f37d20e1",
+            "symbol": "DE-Kob7",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "59bb2aab-d7e2-4766-9bec-b3ee8877df88",
+            "entry": "1269cfb1-369d-4975-8fa9-637cc04388d2",
+            "name": "VCGR ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ]
+      },
+      {
+        "id": "d06318fc-3c95-54ff-970d-214b543c21f6",
+        "name": "StLB Dortmund",
+        "description": "HBZ member",
+        "type": "Institution",
+        "vendor": "CrossLink",
+        "tenant": "de60",
+        "phoneNumber": "0231 50-23213",
+        "symbols": [
+          {
+            "id": "a3ff4246-919b-5fe5-999b-e2df4e6a5f94",
+            "symbol": "DE-60",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "521b7bfa-6fd4-5b58-99d8-711e51cc6b7a",
+            "entry": "d06318fc-3c95-54ff-970d-214b543c21f6",
+            "name": "DE-60 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fernleihe-technik@hbz-nrw.de",
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "4a69cfb7-3bba-5915-bd9d-da3d65b7e575",
+            "entry": "d06318fc-3c95-54ff-970d-214b543c21f6",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "13eca014-4e33-52ba-9ab5-00604865b854",
+                "address": "4a69cfb7-3bba-5915-bd9d-da3d65b7e575",
+                "type": "Thoroughfare",
+                "value": "Max-von-der-Grün-Platz 1-3"
+              },
+              {
+                "id": "f8809582-eaae-55c5-b6b1-ba48e34f40b7",
+                "address": "4a69cfb7-3bba-5915-bd9d-da3d65b7e575",
+                "type": "Locality",
+                "value": "Dortmund"
+              },
+              {
+                "id": "a357168e-9da9-5da9-9a8f-18f3e34e6701",
+                "address": "4a69cfb7-3bba-5915-bd9d-da3d65b7e575",
+                "type": "PostalCode",
+                "value": "44137"
+              },
+              {
+                "id": "3326c5b2-3db2-5c19-9772-9a8b0306cb96",
+                "address": "4a69cfb7-3bba-5915-bd9d-da3d65b7e575",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "67db6c84-c455-5a9b-8994-7a81c0c57723",
+        "name": "UB Duisburg-Essen",
+        "description": "HBZ member",
+        "type": "Institution",
+        "tenant": "de465",
+        "vendor": "CrossLink",
+        "phoneNumber": "0201 183-3737",
+        "symbols": [
+          {
+            "id": "c9e6a723-da36-5952-b24c-7e55d207e436",
+            "symbol": "DE-465",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "e10611ae-a78a-57a7-b7bd-fb2ef41ccfd7",
+            "entry": "67db6c84-c455-5a9b-8994-7a81c0c57723",
+            "name": "DE-465 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fernleihe-technik@hbz-nrw.de",
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "e8c0afef-f14f-5254-9e42-7fae86a5f762",
+            "entry": "67db6c84-c455-5a9b-8994-7a81c0c57723",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "74b55b08-cf45-5eca-9469-39be9e7921af",
+                "address": "e8c0afef-f14f-5254-9e42-7fae86a5f762",
+                "type": "Thoroughfare",
+                "value": "Universitätsstr. 9"
+              },
+              {
+                "id": "2c8f5449-b829-5041-849d-400870c3c143",
+                "address": "e8c0afef-f14f-5254-9e42-7fae86a5f762",
+                "type": "Locality",
+                "value": "Essen"
+              },
+              {
+                "id": "4a3feddf-9a3c-50d7-8f9b-57e0773b791b",
+                "address": "e8c0afef-f14f-5254-9e42-7fae86a5f762",
+                "type": "PostalCode",
+                "value": "45117"
+              },
+              {
+                "id": "386b849e-4ba0-5b35-9ebd-5d97ee8551d9",
+                "address": "e8c0afef-f14f-5254-9e42-7fae86a5f762",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1d56fd36-25ec-5591-8e32-dc75d6afba75",
+        "name": "Westfälische Hochschule; Bibliothek",
+        "description": "HBZ member",
+        "type": "Institution",
+        "tenant": "de1010",
+        "vendor": "CrossLink",
+        "phoneNumber": "0209 9596-214",
+        "symbols": [
+          {
+            "id": "fab425c0-a38d-51b2-a7ba-91e71da0f7db",
+            "symbol": "DE-1010",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "bb566c1a-ac08-5dd4-873d-4914d1544ea7",
+            "entry": "1d56fd36-25ec-5591-8e32-dc75d6afba75",
+            "name": "DE-1010 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fernleihe-technik@hbz-nrw.de",
+        "networks": [
+          {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "42964c6c-7e92-52be-92ad-84487f51c7fc",
+            "entry": "1d56fd36-25ec-5591-8e32-dc75d6afba75",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "9bf2eb0d-52cf-59e6-a65a-b6e9f6d56a18",
+                "address": "42964c6c-7e92-52be-92ad-84487f51c7fc",
+                "type": "Thoroughfare",
+                "value": "Neidenburger Str. 43"
+              },
+              {
+                "id": "ce3edabd-4d1a-5055-a243-1cf77c797067",
+                "address": "42964c6c-7e92-52be-92ad-84487f51c7fc",
+                "type": "Locality",
+                "value": "Gelsenkirchen"
+              },
+              {
+                "id": "e046bd27-ef9f-5eb8-946b-c56559e02e2b",
+                "address": "42964c6c-7e92-52be-92ad-84487f51c7fc",
+                "type": "PostalCode",
+                "value": "45877"
+              },
+              {
+                "id": "6231f837-a58b-5c61-a51a-45cb23a8100e",
+                "address": "42964c6c-7e92-52be-92ad-84487f51c7fc",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "165243d9-9801-578f-83b3-72c4bb9255c4",
+        "name": "Zentral- und Landesbibliothek Berlin",
+        "description": "KOBV member",
+        "type": "Institution",
+        "tenant": "de109",
+        "vendor": "CrossLink",
+        "phoneNumber": "030 90 226-140 und -141",
+        "symbols": [
+          {
+            "id": "21ebd094-bf43-5401-be6f-19b4c54df3b0",
+            "symbol": "DE-109",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "9bfa7e9a-916d-5a78-8952-5abfe69c77bb",
+            "entry": "165243d9-9801-578f-83b3-72c4bb9255c4",
+            "name": "DE-109 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "palme@zib.de",
+        "networks": [
+          {
+            "id": "870c0500-0e18-5acf-b05e-68e1ff6e19f9",
+            "name": "KOBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "c6af83c2-d3ce-54b0-bca8-2ac0c7ee2237",
+            "entry": "165243d9-9801-578f-83b3-72c4bb9255c4",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "7947e5c7-a522-5a63-a9d9-d42421d9a07a",
+                "address": "c6af83c2-d3ce-54b0-bca8-2ac0c7ee2237",
+                "type": "Thoroughfare",
+                "value": "Blücherplatz 1"
+              },
+              {
+                "id": "93fadd71-0d10-50c2-9fe7-78a6811e1dbc",
+                "address": "c6af83c2-d3ce-54b0-bca8-2ac0c7ee2237",
+                "type": "Locality",
+                "value": "Berlin"
+              },
+              {
+                "id": "2a637a08-dda3-5585-9a34-d56276dce353",
+                "address": "c6af83c2-d3ce-54b0-bca8-2ac0c7ee2237",
+                "type": "PostalCode",
+                "value": "10961"
+              },
+              {
+                "id": "b8d778da-4519-5e40-ad54-f08a65924cc7",
+                "address": "c6af83c2-d3ce-54b0-bca8-2ac0c7ee2237",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aca1713a-b914-5b88-a9ee-e447d3196595",
+        "name": "Freie Universität Berlin Universitätsbibliothek",
+        "description": "KOBV member",
+        "type": "Institution",
+        "tenant": "de188",
+        "vendor": "CrossLink",
+        "phoneNumber": "030 838-54222/21 (passiv/aktiv)",
+        "symbols": [
+          {
+            "id": "5777f024-e96c-5efa-9248-0412ccbd2455",
+            "symbol": "DE-188",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "8ce09b5d-e06c-5c9d-86d7-64191868462e",
+            "entry": "aca1713a-b914-5b88-a9ee-e447d3196595",
+            "name": "DE-188 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "palme@zib.de",
+        "networks": [
+          {
+            "id": "870c0500-0e18-5acf-b05e-68e1ff6e19f9",
+            "name": "KOBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "9473f14b-8b62-5026-b709-57ca445056ae",
+            "entry": "aca1713a-b914-5b88-a9ee-e447d3196595",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "7bbcc8be-6506-5d73-aca0-e16ecef903b4",
+                "address": "9473f14b-8b62-5026-b709-57ca445056ae",
+                "type": "Thoroughfare",
+                "value": "Garystr. 39"
+              },
+              {
+                "id": "67a0cdf9-6614-57a9-8966-aafc0e563721",
+                "address": "9473f14b-8b62-5026-b709-57ca445056ae",
+                "type": "Locality",
+                "value": "Berlin"
+              },
+              {
+                "id": "b169a38c-223c-5743-8396-0d2b7242b4b0",
+                "address": "9473f14b-8b62-5026-b709-57ca445056ae",
+                "type": "PostalCode",
+                "value": "14195"
+              },
+              {
+                "id": "685a1415-8a21-5b37-8218-5fa221bfe4dc",
+                "address": "9473f14b-8b62-5026-b709-57ca445056ae",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "91f30f6f-99e4-5e64-93b0-ac1b37a5a9b7",
+        "name": "Brandenburgische Technische Universität IKMZ Universitätsbibliothek - Fernleihe",
+        "description": "KOBV member",
+        "type": "Institution",
+        "tenant": "de634",
+        "vendor": "CrossLink",
+        "phoneNumber": "0355 692363",
+        "symbols": [
+          {
+            "id": "bf8feec3-8db5-5a32-bb2b-5a4009ec4aaa",
+            "symbol": "DE-634",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "f547a484-b5d2-5c51-b22c-7d639927b409",
+            "entry": "91f30f6f-99e4-5e64-93b0-ac1b37a5a9b7",
+            "name": "DE-634 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "palme@zib.de",
+        "networks": [
+          {
+            "id": "870c0500-0e18-5acf-b05e-68e1ff6e19f9",
+            "name": "KOBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+       {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "3d80d27b-571f-5e58-ab04-2b8534343ea6",
+            "entry": "91f30f6f-99e4-5e64-93b0-ac1b37a5a9b7",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "14bbd933-9b02-556c-9286-29c72a2b9968",
+                "address": "3d80d27b-571f-5e58-ab04-2b8534343ea6",
+                "type": "Thoroughfare",
+                "value": "Platz der Deutschen Einheit 2"
+              },
+              {
+                "id": "97f4fd54-c5a8-516b-ad8d-97a4e160fd27",
+                "address": "3d80d27b-571f-5e58-ab04-2b8534343ea6",
+                "type": "Locality",
+                "value": "Cottbus"
+              },
+              {
+                "id": "2a638f2d-3ff4-59ad-80a6-50251fe8edaf",
+                "address": "3d80d27b-571f-5e58-ab04-2b8534343ea6",
+                "type": "PostalCode",
+                "value": "03044"
+              },
+              {
+                "id": "dc5cc4c0-9121-5f46-a719-12f42c84b661",
+                "address": "3d80d27b-571f-5e58-ab04-2b8534343ea6",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e1b2d230-7d3e-5717-8d31-7807349d78ad",
+        "name": "Bayerische Staatsbibliothek",
+        "description": "BVB member",
+        "type": "Institution",
+        "tenant": "de12",
+        "vendor": "CrossLink",
+        "phoneNumber": "089 2 86 38-2413",
+        "symbols": [
+          {
+            "id": "1d049660-1039-5795-86b2-ce327d98e538",
+            "symbol": "DE-12",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "4c8fac7c-3f5e-591b-956b-38c872faebfa",
+            "entry": "e1b2d230-7d3e-5717-8d31-7807349d78ad",
+            "name": "DE-12 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fl@bib-bvb.de",
+        "networks": [
+          {
+            "id": "f887d363-a123-5447-8f5e-3a193b16d47e",
+            "name": "BVB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "1761e303-a27c-5bdf-8273-08f7a4af4e3f",
+            "entry": "e1b2d230-7d3e-5717-8d31-7807349d78ad",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "829678e4-0002-5422-a995-4504dc56fa80",
+                "address": "1761e303-a27c-5bdf-8273-08f7a4af4e3f",
+                "type": "Locality",
+                "value": "München"
+              },
+              {
+                "id": "0fd4c796-5102-5f10-b86b-cf830ee389e1",
+                "address": "1761e303-a27c-5bdf-8273-08f7a4af4e3f",
+                "type": "PostalCode",
+                "value": "80328"
+              },
+              {
+                "id": "62792955-89b6-5435-8b51-a4a5b27c3dcb",
+                "address": "1761e303-a27c-5bdf-8273-08f7a4af4e3f",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12e68f49-9d38-5e9f-8370-b45ac490c8e9",
+        "name": "Technische Universität München Universitätsbibliothek Teilbibliothek Straubing",
+        "description": "BVB member",
+        "type": "Institution",
+        "tenant": "de91s",
+        "vendor": "CrossLink",
+        "phoneNumber": "09421 18 71 80",
+        "symbols": [
+          {
+            "id": "71c4feab-f234-509d-bd22-ba3f2a1fa17f",
+            "symbol": "DE-91S",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "0ee89bab-d87b-51c3-ba74-facfd928c001",
+            "entry": "12e68f49-9d38-5e9f-8370-b45ac490c8e9",
+            "name": "DE-91S ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fl@bib-bvb.de",
+        "networks": [
+          {
+            "id": "f887d363-a123-5447-8f5e-3a193b16d47e",
+            "name": "BVB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ],
+          "isPickupLocation": true
+        },
+          "lmsConfig": {
+            "address": "https://tum-ncip-clone-16.folio-test.bib-bvb.de/ncip?apiKey=eyJzIjoiZWVwaGFwZWk1QWhCaXdlaTZrb29UZWUxIiwidCI6InR1bSIsInUiOiJzeXMtZWRnZS1uY2lwIn0=",
+            "fromAgency": "reshare",
+            "fromAgencyAuthentication": "changeme",
+            "toAgency": "ZFL",
+            "lookupUserEnabled": true,
+            "acceptItemEnabled": true,
+            "checkInItemEnabled": true,
+            "checkOutItemEnabled": true,
+            "requestItemRequestType": "Page",
+            "requestItemRequestScopeType": "Title",
+            "requestItemBibIdCode": "SYSNUMBER",
+            "requestItemPickupLocationEnabled": true,
+            "requesterPickupLocation": "AFL",
+            "supplierPickupLocation": "AFL",
+            "requesterPatronPattern": "de91sncip"
+          },
+        "addresses": [
+          {
+            "id": "b458e132-4741-51f2-a1d3-38ec25e358f8",
+            "entry": "12e68f49-9d38-5e9f-8370-b45ac490c8e9",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "197c6b0f-4a0f-5ba4-b7dd-35ad431a6291",
+                "address": "b458e132-4741-51f2-a1d3-38ec25e358f8",
+                "type": "Thoroughfare",
+                "value": "Petersgasse 18"
+              },
+              {
+                "id": "1ac2264c-4512-5005-bd61-63129208e97f",
+                "address": "b458e132-4741-51f2-a1d3-38ec25e358f8",
+                "type": "Locality",
+                "value": "Straubing"
+              },
+              {
+                "id": "c520dcae-2eb5-5230-a649-bd5ad081708a",
+                "address": "b458e132-4741-51f2-a1d3-38ec25e358f8",
+                "type": "PostalCode",
+                "value": "94315"
+              },
+              {
+                "id": "ac71ec6b-ef7e-5775-b4f5-6a7d8c32271d",
+                "address": "b458e132-4741-51f2-a1d3-38ec25e358f8",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ecd5dd41-668f-5fab-87d2-942d4d945a81",
+        "name": "Universitätsbibliothek Regensburg",
+        "description": "BVB member",
+        "type": "Institution",
+        "tenant": "de355",
+        "vendor": "CrossLink",
+        "phoneNumber": "0941 9 43-3936",
+        "symbols": [
+          {
+            "id": "8162006b-93d9-52db-8467-5621220baad5",
+            "symbol": "DE-355",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "06bc042c-107b-5380-b86d-9b8a54f8c23b",
+            "entry": "ecd5dd41-668f-5fab-87d2-942d4d945a81",
+            "name": "DE-355 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "fl@bib-bvb.de",
+        "networks": [
+          {
+            "id": "f887d363-a123-5447-8f5e-3a193b16d47e",
+            "name": "BVB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "8fce2e0b-3fd8-5cf5-b901-dbdfad835473",
+            "entry": "ecd5dd41-668f-5fab-87d2-942d4d945a81",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "a4d1d03d-5c29-5c22-8eac-633c95230c6f",
+                "address": "8fce2e0b-3fd8-5cf5-b901-dbdfad835473",
+                "type": "Thoroughfare",
+                "value": "Universitätsstr. 31"
+              },
+              {
+                "id": "8fa61b98-7ed7-5e57-8a30-3804c1452637",
+                "address": "8fce2e0b-3fd8-5cf5-b901-dbdfad835473",
+                "type": "Locality",
+                "value": "Regensburg"
+              },
+              {
+                "id": "5c34b5b2-ced3-5ed6-bc7c-2179ca2b2916",
+                "address": "8fce2e0b-3fd8-5cf5-b901-dbdfad835473",
+                "type": "PostalCode",
+                "value": "93053"
+              },
+              {
+                "id": "c4684b45-e572-53a9-a38b-66656da1043e",
+                "address": "8fce2e0b-3fd8-5cf5-b901-dbdfad835473",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2c3a637e-7e76-5642-a83a-db7c292b14a8",
+        "name": "Wuertt. Landesbibliothek Fernleihe",
+        "description": "SWB member",
+        "type": "Institution",
+        "tenant":"de24",
+        "vendor": "CrossLink",
+        "phoneNumber": "0711 13798-230",
+        "symbols": [
+          {
+            "id": "c5e52b25-a842-5a30-a376-e343c3cb02f1",
+            "symbol": "DE-24",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "8c66165c-e2c7-5597-9a66-f131dee39f7c",
+            "entry": "2c3a637e-7e76-5642-a83a-db7c292b14a8",
+            "name": "DE-24 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "wiebke.kassel@bsz-bw.de",
+        "networks": [
+          {
+            "id": "1dfb346c-d996-5d63-8456-b60e35a1f747",
+            "name": "SWB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+       {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "4a9e5ccd-d9ca-58e1-baed-f0393c8ec1b2",
+            "entry": "2c3a637e-7e76-5642-a83a-db7c292b14a8",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "4fa05d87-1c2e-555f-8f77-98d6a65eac8f",
+                "address": "4a9e5ccd-d9ca-58e1-baed-f0393c8ec1b2",
+                "type": "Thoroughfare",
+                "value": "Siemensstrasse 1"
+              },
+              {
+                "id": "3a9e43b9-e203-54eb-9e96-a38d04b37ffe",
+                "address": "4a9e5ccd-d9ca-58e1-baed-f0393c8ec1b2",
+                "type": "Locality",
+                "value": "Korntal-Muenchingen"
+              },
+              {
+                "id": "ee941259-7e29-503c-93bf-e8d93f70c8d1",
+                "address": "4a9e5ccd-d9ca-58e1-baed-f0393c8ec1b2",
+                "type": "PostalCode",
+                "value": "70825"
+              },
+              {
+                "id": "ba4418f0-31b3-5ec3-a5ad-18d7e63e792f",
+                "address": "4a9e5ccd-d9ca-58e1-baed-f0393c8ec1b2",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2119d5e2-d702-5438-a492-99b30c03c0db",
+        "name": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek / Fernleihe",
+        "description": "SWB member",
+        "type": "Institution",
+        "tenant":"de14",
+        "vendor": "CrossLink",
+        "phoneNumber": "0351 4677-430",
+        "symbols": [
+          {
+            "id": "83b8e389-1436-55fe-80c6-c531d114132b",
+            "symbol": "DE-14",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "7884f47d-dec9-5866-ba83-62f8bf16b262",
+            "entry": "2119d5e2-d702-5438-a492-99b30c03c0db",
+            "name": "DE-14 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "wiebke.kassel@bsz-bw.de",
+        "networks": [
+          {
+            "id": "1dfb346c-d996-5d63-8456-b60e35a1f747",
+            "name": "SWB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+       {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "63cb6185-f7d8-560d-b308-a5cce935b3d4",
+            "entry": "2119d5e2-d702-5438-a492-99b30c03c0db",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "da1af9c9-237b-5381-a898-473ad7f9ab63",
+                "address": "63cb6185-f7d8-560d-b308-a5cce935b3d4",
+                "type": "Thoroughfare",
+                "value": "Zellescher Weg 18"
+              },
+              {
+                "id": "520f02c4-81ae-509c-a7eb-9acb06cf6203",
+                "address": "63cb6185-f7d8-560d-b308-a5cce935b3d4",
+                "type": "Locality",
+                "value": "Dresden"
+              },
+              {
+                "id": "51bceefd-4674-5771-9428-abf7f11b799e",
+                "address": "63cb6185-f7d8-560d-b308-a5cce935b3d4",
+                "type": "PostalCode",
+                "value": "01069"
+              },
+              {
+                "id": "492f50fb-3d61-5505-994d-bed437d40d97",
+                "address": "63cb6185-f7d8-560d-b308-a5cce935b3d4",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "469181cd-afea-53d2-8a81-c6eaea5a62ef",
+        "name": "Hochschulbibliothek der HTWG Konstanz",
+        "description": "SWB member",
+        "type": "Institution",
+        "tenant":"dekon4",
+        "vendor": "CrossLink",
+        "phoneNumber": "07531 206-584 oder -580",
+        "symbols": [
+          {
+            "id": "efb86c05-0eb7-5a9e-8fca-82af2d8b4d03",
+            "symbol": "DE-Kon4",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "5d7cc1fc-4975-5655-9b0a-8eed5092b2b5",
+            "entry": "469181cd-afea-53d2-8a81-c6eaea5a62ef",
+            "name": "DE-Kon4 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+        ],
+        "email": "wiebke.kassel@bsz-bw.de",
+        "networks": [
+          {
+            "id": "1dfb346c-d996-5d63-8456-b60e35a1f747",
+            "name": "SWB",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },
+        {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "a76be83d-9bfd-5b5a-928c-37458f20b019",
+            "entry": "469181cd-afea-53d2-8a81-c6eaea5a62ef",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "064bac60-a1c8-5b3f-94fd-1553812b83de",
+                "address": "a76be83d-9bfd-5b5a-928c-37458f20b019",
+                "type": "Thoroughfare",
+                "value": "Alfred-Wachtel-Str. 8"
+              },
+              {
+                "id": "73ed94c3-171c-5738-9346-3214325474a8",
+                "address": "a76be83d-9bfd-5b5a-928c-37458f20b019",
+                "type": "Locality",
+                "value": "Konstanz"
+              },
+              {
+                "id": "08c15de0-dc12-59f4-8cc5-9b6874705806",
+                "address": "a76be83d-9bfd-5b5a-928c-37458f20b019",
+                "type": "PostalCode",
+                "value": "78462"
+              },
+              {
+                "id": "76e5df43-85df-5c9a-affa-bd6f49896630",
+                "address": "a76be83d-9bfd-5b5a-928c-37458f20b019",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "921152ba-fa73-54cb-ae4c-f07bc4399475",
+        "name": "Niedersächsische Staats- und Universitätsbibliothek Göttingen",
+        "description": "GBV member",
+        "type": "Institution",
+        "tenant": "de7",
+        "vendor": "CrossLink",
+        "phoneNumber": "0551 395 276",
+        "symbols": [
+          {
+            "id": "7286e933-1186-5553-8da4-f8bb231169fc",
+            "symbol": "DE-7",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "693a6006-118b-53a6-b66b-cca03af049cf",
+            "entry": "921152ba-fa73-54cb-ae4c-f07bc4399475",
+            "name": "DE-7 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+     ],
+        "networks": [
+           {
+            "id": "b330fd95-9ee1-57bd-a811-cebb1f5667cf",
+            "name": "GBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "71609c85-afbe-50de-99b0-de9b521e3dd5",
+            "entry": "921152ba-fa73-54cb-ae4c-f07bc4399475",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "c3ef48cf-b966-5020-8f5a-ccaa65b1c8cc",
+                "address": "71609c85-afbe-50de-99b0-de9b521e3dd5",
+                "type": "Thoroughfare",
+                "value": "Platz der Göttinger Sieben 1"
+              },
+              {
+                "id": "df86b75e-8757-58fb-ae7d-467e6386ef76",
+                "address": "71609c85-afbe-50de-99b0-de9b521e3dd5",
+                "type": "Locality",
+                "value": "Göttingen"
+              },
+              {
+                "id": "add47a1d-1f65-522b-944c-aa5ca6412dfc",
+                "address": "71609c85-afbe-50de-99b0-de9b521e3dd5",
+                "type": "PostalCode",
+                "value": "37073"
+              },
+              {
+                "id": "6dc9859e-a68d-53cb-9856-29daf7b15b98",
+                "address": "71609c85-afbe-50de-99b0-de9b521e3dd5",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b5122ef9-2195-52c8-b8ba-8d3e54be40d7",
+        "name": "Staatsbibliothek zu Berlin - Preußischer Kulturbesitz; Haus Potsdamer Straße",
+        "description": "GBV member",
+        "type": "Institution",
+        "tenant":"de1a",
+        "vendor": "CrossLink",
+        "phoneNumber": "030 266 433 640",
+        "symbols": [
+          {
+            "id": "dee1ee04-93b3-59f1-a175-4e764e7bd96e",
+            "symbol": "DE-1a",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "6fafdcef-34c5-5d19-97c1-9da527854db0",
+            "entry": "b5122ef9-2195-52c8-b8ba-8d3e54be40d7",
+            "name": "DE-1a ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+     ],
+        "networks": [
+           {
+            "id": "b330fd95-9ee1-57bd-a811-cebb1f5667cf",
+            "name": "GBV",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "1eb44c00-b930-5759-9b4a-b892ce1e11d7",
+            "entry": "b5122ef9-2195-52c8-b8ba-8d3e54be40d7",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "85f4e4e8-9f57-523f-86d8-56d05bdf9ae7",
+                "address": "1eb44c00-b930-5759-9b4a-b892ce1e11d7",
+                "type": "Thoroughfare",
+                "value": "Potsdamer Str. 33"
+              },
+              {
+                "id": "b00fd2c5-34f3-57d9-89b7-9d904f9376a5",
+                "address": "1eb44c00-b930-5759-9b4a-b892ce1e11d7",
+                "type": "Locality",
+                "value": "Berlin"
+              },
+              {
+                "id": "e9e24139-4158-58dd-b3eb-2c55bbc0f433",
+                "address": "1eb44c00-b930-5759-9b4a-b892ce1e11d7",
+                "type": "PostalCode",
+                "value": "10785"
+              },
+              {
+                "id": "753ceabd-0bc9-5231-a275-07120c0ae3f3",
+                "address": "1eb44c00-b930-5759-9b4a-b892ce1e11d7",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "83d08048-47d0-50d5-93f3-d6b4df7894bd",
+        "name": "Universitätsbibliothek J. C. Senckenberg",
+        "description": "HEBIS member",
+        "type": "Institution",
+        "tenant":"de30",
+        "vendor": "CrossLink",
+        "phoneNumber": "069 798 22464",
+        "symbols": [
+          {
+            "id": "fad944a6-f7f1-568a-bb0e-c502a202fc0d",
+            "symbol": "DE-30",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "bac41edf-0797-5bee-a900-fd3863d9804f",
+            "entry": "83d08048-47d0-50d5-93f3-d6b4df7894bd",
+            "name": "DE-30 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "http://crosslink-illmock:80/iso18626"
+          }
+     ],
+        "networks": [
+           {
+            "id": "2d9f0e45-b879-514b-9417-a4fe23d96ee4",
+            "name": "HEBIS",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+            "entry": "83d08048-47d0-50d5-93f3-d6b4df7894bd",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "5b094d5d-573c-504d-938b-e51ed9a2e004",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "Thoroughfare",
+                "value": "Freimannplatz 1"
+              },
+              {
+                "id": "2a76451b-a95d-543c-9c9e-2104fef33224",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "Locality",
+                "value": "Frankfurt"
+              },
+              {
+                "id": "4c7e7a52-285f-58ff-8dc5-4ab1a10b92cb",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "PostalCode",
+                "value": "60325"
+              },
+              {
+                "id": "ea37fbc1-b4b2-50c6-a1b9-94e994fa35b6",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cd81c161-97df-46f7-ad73-c4a29c32d459",
+        "name": "HBZ - NRW",
+        "description": "HEBIS member",
+        "type": "Institution",
+        "vendor": "Alma",
+        "phoneNumber": "49 221 40075 198",
+        "symbols": [
+          {
+            "id": "ddfa91ac-c810-4a0d-ac93-d05586ebda54",
+            "symbol": "DE-467",
+            "authority": "ISIL"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "49ca735e-8b80-43f8-993e-6439f71e03e7",
+            "entry": "cd81c161-97df-46f7-ad73-c4a29c32d459",
+            "name": "DE-467 ISO18626 Service",
+            "type": "ISO18626",
+            "address": "https://hbz-sie-psb.alma.exlibrisgroup.com/view/P2PServlet?type=iso18626"
+          }
+        ],
+       "networks": [
+           {
+            "id": "a6a9f2e6-060c-5691-b994-0527355ac823",
+            "name": "HBZ",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 1
+          },          
+          {
+            "id": "a9491882-b224-5bbe-a950-fe1b956130fc",
+            "name": "DE",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "priority": 2
+          }
+        ],
+        "illConfig": {
+          "availableCopyrightTypes": [
+            {
+              "code": "US-CCG",
+              "defaultDesc": "CCG (US)"
+            },
+            {
+              "code": "US-CCL",
+              "defaultDesc": "CCL (US code)"
+            },
+            {
+              "code": "Other",
+              "defaultDesc": "Other types of copyright compliance. Use Note in ServiceInfo for details."
+            }
+          ]
+        },
+        "tiers": [
+          {
+            "id": "6bb0026f-8127-528f-bb39-30d8d90e47bd",
+            "name": "Reciprocal Peer to Peer - Core Loan",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Loan",
+            "level": "Standard",
+            "cost": 0.0
+         },
+          {
+            "id": "419d4b63-ac25-50ef-a7fd-d16bb8521baf",
+            "name": "Reciprocal Peer to Peer - Core Copy",
+            "consortium": "d5ab4617-d503-588e-802c-df8d25bb411f",
+            "type": "Copy",
+            "level": "Standard",
+            "cost": 0.0
+             }
+        ],
+        "addresses": [
+          {
+            "id": "4962b194-da75-41b3-8a1a-13bad8aec603",
+            "entry": "cd81c161-97df-46f7-ad73-c4a29c32d459",
+            "type": "Default",
+            "addressComponents": [
+              {
+                "id": "cc2ea6db-ec0d-4069-9696-bbe40ecf934b",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "Thoroughfare",
+                "value": "Jülicher Straße"
+              },
+              {
+                "id": "50d3b098-bb31-4b5c-bfb3-75ba5f8fb3a9",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "Locality",
+                "value": "Köln"
+              },
+              {
+                "id": "287fa5d6-9152-4a25-8651-2955e0f55c2e",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "PostalCode",
+                "value": "50674"
+              },
+              {
+                "id": "487364b8-0f6a-40d2-bf39-4a6243dca272",
+                "address": "1533d6c5-f38a-56f4-9f96-137061d12f0a",
+                "type": "CountryCode",
+                "value": "DE"
+              }
+            ]
+          }
+        ]
+      }
+
+
+    ]
