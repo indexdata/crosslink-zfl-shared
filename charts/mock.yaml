@@ -16,9 +16,6 @@ spec:
         namespace: flux-system
       version: ">0.1.0-0"
   values:
-    okapi-hooks:
-      tenants:
-      - "*"
     podAnnotations:
       #bump this after directory JSON changes to force restart
       checksum/config: "12"

@@ -26,12 +26,12 @@ spec:
         memory: 2Gi
         cpu: 250m
     javaOptions: "-Djava.awt.headless=true -Dlog4j.configurationFile=/etc/log4j2.xml -Dhost=$(POD_IP) -Dnodename=$(POD_NAME) -Dhazelcast.logging.type=log4j -Dhazelcast.shutdownhook.policy=GRACEFUL -Dhazelcast.graceful.shutdown.max.wait=300 -Dlog4j2.formatMsgNoLookups=true -XX:-UseBASE64Intrinsics"
-    secret: {"storage": "postgres","postgres_host": "folio-eks-dev-1-reshare.ccnbl3q7tlkp.us-east-1.rds.amazonaws.com","postgres_port": "5432","postgres_username": "zfldevokapi","postgres_password": "etVpjnNMshCppD19","postgres_database": "zfldevokapi","okapiurl": "http://okapi:9130"}
+    secret: {"storage": "postgres","postgres_host": "postgres.tld","postgres_port": "5432","postgres_username": "<YOUR USERNAME>","postgres_password": "<YOUR PASSOWRD>","postgres_database": "<YOUR OKAPI DB", "okapiurl": "http://okapi:9130"}
     ingress:
       enabled: true
       className: traefik
       annotations:
-        external-dns.alpha.kubernetes.io/target: "k8s-kubesyst-foliodev-dc9b5cc5d0-1660806498.us-east-1.elb.amazonaws.com"
+        external-dns.alpha.kubernetes.io/target: "external dns target"
         nginx.ingress.kubernetes.io/proxy-body-size: "10000m"
         nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
         nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
