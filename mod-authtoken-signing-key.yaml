@@ -5,4 +5,4 @@ metadata:
   namespace: zfl
 type: Opaque
 stringData:
-  SIGNING_KEY: "554965h9h0h692"
+  SIGNING_KEY: "SOMESTRING"
